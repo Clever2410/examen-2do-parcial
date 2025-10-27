@@ -1,0 +1,160 @@
+:root{
+  --bg: #ffffff;
+  --muted: #f3f3f3;
+  --card: #ffffff;
+  --accent: #222222;
+  --text: #222222;
+  --muted-text: #6f6f6f;
+  --radius: 10px;
+  --container-width: 1100px;
+  --gap: 18px;
+}
+
+/* Base reset */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Container */
+.container{
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* Header */
+.site-header{
+  background: linear-gradient(0deg, #ff6600, #ff6600);
+  color:#fff;
+  padding:10px 0;
+}
+.nav-container{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  height:72px;
+}
+.brand{ display:flex; gap:12px; align-items:center; }
+.brand svg{ fill:#fff }
+.brand-text h1{ margin:0; font-size:20px; color:#fff; }
+.brand-text small{ color:rgba(255,255,255,0.75); font-size:12px; }
+
+/* Nav */
+.main-nav{ margin-left:20px; }
+.main-nav ul{ display:flex; gap:12px; list-style:none; margin:0; padding:0; align-items:center;}
+.main-nav a{
+  display:inline-block;
+  padding:8px 10px;
+  text-decoration:none;
+  color:#fff;
+  background: rgba(255,255,255,0.06);
+  border-radius:999px;
+  font-weight:600;
+}
+
+/* Auth buttons */
+.auth{ margin-left:auto; display:flex; gap:10px; align-items:center; }
+.btn{
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+}
+.btn.ghost{ background:transparent; border:1px solid rgba(255,255,255,0.12); color:#fff; }
+
+/* Hero */
+.hero{
+  /*background:var(--muted);*/
+  background-image: url(imagenes/chorrillana.jpg);
+  padding:36px 0;
+  border-bottom:1px solid rgba(0,0,0,0.04);
+}
+.hero-inner{text-align:center}
+.hero h2{ margin:0; font-size:36px;
+color: rgb(0, 0, 0); }
+.subtitle{ color:var(--muted-text); margin-top:8px; }
+
+/* Main layout */
+.main-content{ padding:28px 0; display:flex; flex-direction:column; gap:22px; }
+
+/* TOP ROW: two wide cards side-by-side on desktop, stacked on mobile */
+.top-row{
+  display:flex;
+  flex-direction:column; /* mobile first */
+  gap:var(--gap);
+}
+
+/* Card base */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+  border:1px solid rgba(0,0,0,0.04);
+}
+
+/* wide-card used for Clientes and Pedidos */
+.wide-card{ display:flex; flex-direction:column; gap:12px; }
+
+/* mini-forms inside cards */
+.mini-form .form-grid{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.mini-form label{ font-size:13px; color:var(--muted-text); display:flex; flex-direction:column; }
+.mini-form input, .mini-form select{
+  padding:8px 10px;
+  margin-top:8px;
+  border-radius:8px;
+  border:1px solid #e6e6e6;
+  font-size:14px;
+}
+.form-actions{ display:flex; gap:10px; justify-content:flex-start; margin-top:8px; }
+
+/* Tables */
+.table-wrap{ overflow:auto; max-height:260px; margin-top:8px; }
+.list-table{ width:100%; border-collapse:collapse; }
+.list-table th, .list-table td{ padding:10px; border-bottom:1px solid #f0f0f0; font-size:14px; text-align:left; }
+.list-table thead th{ position:sticky; top:0; background:#fafafa; }
+
+/* Middle row (three cards) */
+.middle-row{
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+}
+.small-card{ text-align:center; padding:18px; }
+.center-card{ padding:0; }
+
+/* mock block */
+.mock-block{ height:120px; background:#1f1f1f; }
+
+/* FAQ */
+.faq details{ margin-top:12px; border-radius:8px; padding:10px; border:1px solid #eee; background:#fff; }
+.faq summary{ cursor:pointer; font-weight:700; }
+
+/* Footer */
+.site-footer{ padding:20px 0; background:#fafafa; border-top:1px solid #eee; }
+.footer-inner{ display:flex; justify-content:space-between; align-items:center; gap:20px; }
+
+/* Responsiveness: at >= 768px place the two top cards side-by-side and middle row 3-in-row */
+@media(min-width:768px){
+  .top-row{ flex-direction:row; }
+  .top-row > .wide-card{ flex:1; }
+  .middle-row{ flex-direction:row; }
+  .middle-row > .small-card{ flex:0 0 28%; }
+  .middle-row > .center-card{ flex:1; }
+}
+
+/* small tweaks */
+.muted{ color:var(--muted-text); font-size:14px; margin:8px 0; }
+.price{ margin-top:8px; font-size:20px; }

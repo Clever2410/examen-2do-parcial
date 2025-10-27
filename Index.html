@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>El Buen Paladar - Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden>
+          <path fill="currentColor" d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6z"/>
+        </svg>
+        <div class="brand-text">
+          <h1>El Buen Paladar</h1>
+          <small>Buen sabor, buen precio</small>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#">Productos</a></li>
+          <li><a href="#">Promociones</a></li>
+          <li><a href="#">Galería</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="auth">
+        <button class="btn ghost">Iniciar</button>
+        <button class="btn">Reservar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <h2>El Buen Paladar</h2>
+      <p class="subtitle">Chorrillanas, Salchipapas, Bistec — sabor y tradición</p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="container main-content">
+    <!-- Top row: two cards (Clientes / Pedidos) - faithful to original layout -->
+    <section class="top-row">
+      <!-- Clientes card (left) -->
+      <article class="card wide-card" id="clientesCard">
+        <h3>Clientes</h3>
+
+        <form id="clienteForm" class="mini-form">
+          <input type="hidden" id="clienteId" />
+          <div class="form-grid">
+            <label>
+              Nombre
+              <input required id="clienteNombre" type="text" placeholder="Nombre del cliente" />
+            </label>
+            <label>
+              Teléfono
+              <input id="clienteTelefono" type="text" placeholder="700-00000" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" id="clienteGuardar" type="submit">Agregar Cliente</button>
+            <button class="btn ghost" id="clienteReset" type="button">Limpiar</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table id="clientesTable" class="list-table">
+            <thead>
+              <tr><th>Nombre</th><th>Teléfono</th><th>Acciones</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Pedidos card (right) -->
+      <article class="card wide-card" id="pedidosCard">
+        <h3>Pedidos</h3>
+
+        <form id="pedidoForm" class="mini-form">
+          <input type="hidden" id="pedidoId" />
+          <div class="form-grid">
+            <label>
+              Cliente
+              <select required id="pedidoCliente">
+                <option value="">-- Selecciona cliente --</option>
+              </select>
+            </label>
+            <label>
+              Descripción
+              <input required id="pedidoDescripcion" type="text" placeholder="Ej: Chorrillana grande" />
+            </label>
+            <label>
+              Precio (Bs)
+              <input required id="pedidoPrecio" type="number" min="0" step="0.01" placeholder="80.00" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" id="pedidoGuardar" type="submit">Agregar Pedido</button>
+            <button class="btn ghost" id="pedidoReset" type="button">Limpiar</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table id="pedidosTable" class="list-table">
+            <thead>
+              <tr><th>Cliente</th><th>Descripción</th><th>Precio</th><th>Acciones</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- Middle row: three small cards (faithful to image layout) -->
+    <section class="middle-row">
+      <article class="card small-card">
+        <h4>Chorrillanas</h4>
+        <p class="muted">Papas fritas con carne, huevo y salsa especial.</p>
+        <div class="price">Bs <strong>70</strong></div>
+      </article>
+
+      <article class="card center-card">
+        <h4>Lista Rápida</h4>
+        <div class="mock-block"></div>
+      </article>
+
+      <article class="card small-card">
+        <h4>Salchipapas</h4>
+        <p class="muted">Salchicha, papas y salsas a tu gusto.</p>
+        <div class="price">Bs <strong>45</strong></div>
+      </article>
+    </section>
+
+    <!-- FAQ / accordion area (use details para no usar JS extra) -->
+    <section class="faq card" id="faq">
+      <h3>Preguntas frecuentes</h3>
+      <details open>
+        <summary>¿Hacen delivery?</summary>
+        <div class="panel"><p>Sí, dentro de la ciudad y alrededores cercanos.</p></div>
+      </details>
+      <details>
+        <summary>¿Aceptan tarjeta?</summary>
+        <div class="panel"><p>Aceptamos tarjeta y efectivo.</p></div>
+      </details>
+      <details>
+        <summary>Horarios</summary>
+        <div class="panel"><p>Abierto de 11:00 a 23:00 todos los días.</p></div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-col">
+        <strong>El Buen Paladar</strong>
+        <small>Av. Principal #123 — Guayaramerín</small>
+      </div>
+      <div class="links-col">
+        <small>WhatsApp: 700-00000</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
